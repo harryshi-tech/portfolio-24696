@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hanlin (Harry) Shi</title>
+<meta name="description" content="Hanlin (Harry) Shi, mechanical engineer (M.S., Carnegie Mellon). Robot mechanism design, prototyping, control, and hardware testing.">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#FFFFFF; --band:#EEF3F9; --band2:#F7FAFC;
+  --ink:#111721; --muted:#4F5A68; --rule:#DCE3EC; --field:#EFF3F8;
+  --accent:#1B3A6B; --accent-lift:#2F5FA8; --accent-soft:#E2EAF6;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:#fff; -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%; height:auto; display:block}
+p{margin:0 0 16px; max-width:42em}
+h1,h2,h3{line-height:1.25}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--rule)}
+.bar-in{max-width:1180px; margin:0 auto; padding:0 26px; height:62px;
+  display:flex; align-items:center; justify-content:space-between; gap:20px}
+.brand{font-weight:700; font-size:17px; text-decoration:none}
+.brand em{font-style:normal; color:var(--muted); font-weight:500}
+nav.tabs{display:flex; gap:4px; flex-wrap:wrap}
+nav.tabs a{font-size:15px; font-weight:600; color:var(--muted); text-decoration:none;
+  padding:7px 15px; border-radius:999px; transition:color .15s, background .15s}
+nav.tabs a:hover{color:var(--ink); background:var(--field)}
+nav.tabs a[aria-current="page"]{color:#fff; background:var(--accent)}
+
+.panel,.subpanel{display:none}
+.panel.is-active,.subpanel.is-active{display:block}
+.section{max-width:1180px; margin:0 auto; padding:0 26px}
+.pad{padding-top:64px}
+.pad-b{padding-bottom:64px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--band2); border-bottom:1px solid var(--rule)}
+.hero-in{max-width:1180px; margin:0 auto; padding:72px 26px 60px;
+  display:grid; grid-template-columns:1.35fr .65fr; gap:56px; align-items:center}
+.eyebrow{font-size:14px; font-weight:600; color:var(--accent); margin:0 0 20px}
+.hero h1{font-weight:700; font-size:clamp(30px,4vw,44px); letter-spacing:-.015em;
+  line-height:1.15; margin:0 0 20px; max-width:17em}
+.hero .sub{color:var(--muted); font-size:19px; margin:0 0 30px; max-width:32em}
+.cta{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.btn{display:inline-block; font-size:15px; font-weight:600; text-decoration:none;
+  padding:11px 20px; border-radius:999px; border:1px solid var(--accent); color:var(--accent);
+  transition:background .15s, color .15s}
+.btn:hover{background:var(--accent-soft)}
+.btn.solid{background:var(--accent); color:#fff}
+.btn.solid:hover{background:var(--accent-lift)}
+.contact-line{font-size:14.5px; color:var(--muted); margin:16px 0 0}
+.portrait-img{width:100%; max-width:340px; justify-self:end; aspect-ratio:4/5; object-fit:cover;
+  object-position:50% 22%; border-radius:10px; box-shadow:0 10px 30px rgba(17,23,33,.10)}
+
+/* ---------- headings ---------- */
+h2.head{font-weight:700; font-size:clamp(24px,2.8vw,32px); letter-spacing:-.01em; margin:0 0 14px}
+.kicker{font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); margin:0 0 10px}
+.muted{color:var(--muted)}
+
+/* ---------- stats and skills ---------- */
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--rule);
+  border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.stats > div{background:#fff; padding:22px}
+.stat{font-size:28px; font-weight:700; letter-spacing:-.02em; color:var(--accent); line-height:1.1}
+.stats p{font-size:14.5px; color:var(--muted); margin:8px 0 0; line-height:1.45}
+.skills{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:22px}
+.skill{border:1px solid var(--rule); border-radius:10px; padding:20px 20px 18px; background:#fff}
+.skill h3{font-size:16px; margin:0 0 10px}
+.skill ul{list-style:none; margin:0; padding:0; font-size:15px; color:var(--muted)}
+.skill li{padding:3px 0}
+
+/* ---------- about ---------- */
+.about{display:grid; grid-template-columns:230px minmax(0,1fr); column-gap:56px}
+.about p{max-width:44em}
+
+/* ---------- project tiles ---------- */
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px}
+.tile{background:#fff; border:1px solid var(--rule); border-radius:10px; overflow:hidden;
+  text-decoration:none; color:inherit; display:flex; flex-direction:column;
+  transition:border-color .18s, transform .18s, box-shadow .18s}
+.tile:hover{border-color:var(--accent); transform:translateY(-3px); box-shadow:0 6px 22px rgba(27,58,107,.10)}
+.tilepic{width:100%; aspect-ratio:2.1; object-fit:cover; display:block; border-bottom:1px solid var(--rule)}
+.tile-b{padding:22px 24px 24px; display:flex; flex-direction:column; flex:1}
+.tile-w{font-size:13.5px; color:var(--accent); margin:0 0 8px; font-weight:600}
+.tile-t{font-size:20px; font-weight:700; margin:0 0 10px; line-height:1.3}
+.tile-b p.d{font-size:16px; color:var(--muted); margin:0 0 14px}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto}
+.tag{display:inline-block; font-size:12.5px; font-weight:600; color:var(--accent);
+  background:var(--accent-soft); border-radius:999px; padding:3px 10px}
+
+/* ---------- media ---------- */
+.fig{width:100%; display:block; border-radius:8px}
+.zoom{cursor:zoom-in}
+#lightbox{position:fixed; inset:0; z-index:200; background:rgba(12,20,32,.88);
+  display:none; align-items:center; justify-content:center; padding:32px; cursor:zoom-out}
+#lightbox.on{display:flex}
+#lightbox img,#lightbox video{max-width:100%; max-height:100%; border-radius:6px; background:#fff}
+#lightbox .lb-close{position:absolute; top:16px; right:16px; font:600 14px var(--sans);
+  background:#fff; border:0; border-radius:999px; padding:8px 14px; cursor:pointer}
+.zoomhint{color:var(--accent)}
+.clip{width:100%; display:block; border-radius:8px}
+.caption{font-size:14.5px; color:var(--muted); margin:10px 0 0; max-width:none}
+
+/* ---------- project sub-nav ---------- */
+.subnav{background:var(--band2); border-bottom:1px solid var(--rule); position:sticky; top:62px; z-index:40}
+.subnav-in{max-width:1180px; margin:0 auto; padding:0 26px; display:flex; gap:26px;
+  overflow-x:auto; scrollbar-width:none}
+.subnav-in::-webkit-scrollbar{display:none}
+.subnav a{font-size:15px; font-weight:600; color:var(--muted); text-decoration:none;
+  padding:15px 0; white-space:nowrap; border-bottom:2px solid transparent}
+.subnav a:hover{color:var(--ink)}
+.subnav a[aria-current="true"]{color:var(--ink); border-bottom-color:var(--accent)}
+
+/* ---------- project pages ---------- */
+.project-intro{padding-top:40px}
+.project-header{margin-bottom:26px}
+.project-header h2.head{margin-bottom:8px}
+.metalead{font-size:15px; color:var(--muted); margin:0; max-width:none}
+.summary{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:40px;
+  background:var(--band2); border:1px solid var(--rule); border-left:4px solid var(--accent);
+  border-radius:10px; padding:28px 30px; margin-top:30px}
+.summary p{margin:0; max-width:none}
+.facts{margin:0; font-size:15px}
+.facts dt{font-weight:700; margin:0 0 4px}
+.facts dd{margin:0 0 16px; color:var(--muted)}
+.facts dd:last-child{margin-bottom:0}
+.facts .tags{margin-top:2px}
+.problem{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:52px; align-items:center}
+.problem p{max-width:none}
+.rule-h{border-bottom:1px solid var(--rule); padding-bottom:12px; margin:0 0 6px;
+  font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.contributions{counter-reset:chapter}
+.cblock{position:relative; padding:40px 0 42px 56px; border-bottom:1px solid var(--rule);
+  counter-increment:chapter; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  gap:44px; align-items:start}
+.cblock:last-child{border-bottom:0}
+.cblock::before{content:counter(chapter,decimal-leading-zero); position:absolute; left:0; top:44px;
+  font-size:14px; font-weight:700; color:var(--accent); letter-spacing:.04em}
+.cblock h3{font-size:21px; margin:0 0 14px}
+.cblock p{max-width:none; margin-bottom:14px}
+.cblock p:last-child{margin-bottom:0}
+.cblock.center-media .cmedia{align-self:center}
+.cblock.text-only{grid-template-columns:1fr}
+.cblock.text-only .copy{max-width:44em}
+.cblock.wide{grid-template-columns:1fr}
+.cblock.wide .copy{max-width:44em}
+.media-row{display:grid; grid-template-columns:1fr 1fr; gap:34px; margin-top:6px}
+.status{display:inline-block; font-size:12.5px; font-weight:700; color:#7A4B00; background:#FFF1D6;
+  border-radius:999px; padding:2px 10px; margin-left:8px; vertical-align:3px}
+
+/* ---------- resume ---------- */
+.resume{max-width:900px}
+.resume-top{display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;
+  border-bottom:2px solid var(--ink); padding-bottom:16px; margin-bottom:8px}
+.resume-top h2{font-size:30px; margin:0 0 4px}
+.resume-top p{margin:0; color:var(--muted); font-size:15px}
+.rsec{padding:20px 0 6px; border-bottom:1px solid var(--rule)}
+.rsec:last-child{border-bottom:0}
+.rsec h3{font-size:14px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); margin:0 0 12px}
+.ritem{margin:0 0 16px}
+.rhead{display:flex; justify-content:space-between; gap:16px; font-size:16px; margin:0; max-width:none}
+.rhead .when{color:var(--muted); font-size:14.5px; white-space:nowrap}
+.rsub{color:var(--muted); font-size:15px; margin:0 0 6px; max-width:none}
+.rlist{margin:0; padding-left:1.1em; font-size:15.5px}
+.rlist li{margin-bottom:4px}
+.skillrow{display:grid; grid-template-columns:190px 1fr; gap:14px; font-size:15.5px; padding:4px 0}
+.skillrow b{font-weight:700}
+.links-row{font-size:14px; margin-left:6px}
+.links-row a{color:var(--accent); font-weight:600; margin-right:10px}
+
+footer{background:var(--band); border-top:1px solid var(--rule); color:var(--muted); margin-top:40px}
+footer .section{padding-top:32px; padding-bottom:32px; display:flex; justify-content:space-between;
+  gap:20px; flex-wrap:wrap; font-size:14.5px}
+footer a{color:var(--ink)}
+
+@media (max-width:1000px){
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cblock{grid-template-columns:1fr 1fr; gap:28px; padding-left:44px}
+}
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr; gap:30px; padding:44px 26px 44px}
+  .portrait-img{justify-self:start; max-width:220px; aspect-ratio:1/1}
+  .about{grid-template-columns:1fr}
+  .problem,.summary{grid-template-columns:1fr; gap:26px}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .cblock{grid-template-columns:1fr; gap:20px; padding-left:36px}
+  .media-row{grid-template-columns:1fr; gap:22px}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .bar-in{height:auto; padding:12px 18px; flex-direction:column; align-items:flex-start; gap:8px}
+  .subnav{top:0; position:static}
+  nav.tabs a{padding:6px 12px; font-size:14.5px}
+  .section{padding:0 20px}
+  .hero-in{padding:36px 20px 40px}
+  .pad{padding-top:48px} .pad-b{padding-bottom:48px}
+  .skills,.stats{grid-template-columns:1fr}
+  .summary{padding:22px 20px}
+  .rhead{flex-direction:column; gap:0}
+  .skillrow{grid-template-columns:1fr; gap:0; padding:6px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#home">Hanlin Shi <em>· Harry</em></a>
+    <nav class="tabs" id="tabs">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#projects" data-tab="projects">Projects</a>
+      <a href="#resume" data-tab="resume">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ==================== HOME ==================== -->
+<section class="panel is-active" id="panel-home">
+
+  <div class="hero">
+    <div class="hero-in">
+      <div>
+        <p class="eyebrow">Mechanical Engineer · M.S., Carnegie Mellon University, May 2027</p>
+        <h1>I design, build, and test robots that work in tight, cluttered spaces.</h1>
+        <p class="sub">From CAD and 3D-printed prototypes to the controllers and sensing that run them on hardware.</p>
+        <div class="cta">
+          <a class="btn solid" href="#projects" data-tab-link="projects">See my projects</a>
+          <a class="btn" href="Resume_Hanlin_Shi.pdf">Resume (PDF)</a>
+          <a class="btn" href="mailto:harryshi@andrew.cmu.edu">Email me</a>
+        </div>
+        <p class="contact-line">harryshi@andrew.cmu.edu · Pittsburgh, PA</p>
+      </div>
+      <img class="portrait-img" src="media/headshot.jpg" alt="Hanlin (Harry) Shi">
+    </div>
+  </div>
+
+  <div class="section pad">
+    <div class="stats">
+      <div><div class="stat">49%</div><p>faster pipe traversal from my contact-aware snake robot controller</p></div>
+      <div><div class="stat">&lt;4%</div><p>pipe-diameter error, measured from the robot's own joint sensors</p></div>
+      <div><div class="stat">135°</div><p>Y-junction crossed on hardware with my generalized junction gait</p></div>
+      <div><div class="stat">2</div><p>first-author papers: IEEE RoboSoft 2024 and IEEE T-ASE (in revision)</p></div>
+    </div>
+
+    <div class="skills">
+      <div class="skill"><h3>Mechanical design</h3><ul><li>SolidWorks (CSWA), Fusion 360</li><li>Mechanism and linkage design</li><li>FDM 3D printing, elastomer parts</li><li>Laser cutting, machine shop</li></ul></div>
+      <div class="skill"><h3>Analysis and simulation</h3><ul><li>ANSYS Mechanical, COMSOL</li><li>Kinematic and dynamic modeling</li><li>PyBullet, MATLAB/Simulink</li><li>FE Exam, Mechanical (NCEES)</li></ul></div>
+      <div class="skill"><h3>Robot integration</h3><ul><li>Series-elastic actuators (HEBI)</li><li>Torque, encoder, and IMU sensing</li><li>DC motor and servo control, Arduino</li><li>ROS</li></ul></div>
+      <div class="skill"><h3>Testing and software</h3><ul><li>Hardware experiment design</li><li>Test-data analysis in Python, MATLAB</li><li>Vision-based motion tracking</li><li>Git, Linux</li></ul></div>
+    </div>
+  </div>
+
+  <div class="section pad">
+    <div class="about">
+      <h2 class="head">About me</h2>
+      <div>
+        <p>I am a mechanical engineering master's student at Carnegie Mellon University and a researcher in the Biorobotics Lab. My work centers on robots whose bodies bend, wrap, and push against their surroundings. Such robots can reach places that wheeled or rigid machines cannot, such as the outside of an industrial pipe rack or a gap between obstacles.</p>
+        <p>Building these robots has taken me through the full hardware cycle. At Bucknell University, I designed and 3D-printed two crawling robots, one tendon-driven and one servo-driven, and tuned their gaits through bench testing. At MIT, I modeled an insect-scale flapping wing in MATLAB to predict the lift its soft actuator must deliver. At CMU, I develop the controllers and estimators that let a modular snake robot climb pipe networks, and I validate each one on hardware.</p>
+        <p>That cycle of design, build, and test is the work I want to keep doing. I am looking for an engineering role where I can take a robot from CAD model to tested prototype alongside electrical, software, and controls engineers.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section pad pad-b">
+    <h2 class="head" style="margin-bottom:24px">Featured projects</h2>
+    <div class="grid">
+      <a class="tile" href="#projects/snake" data-tab-link="projects" data-sub-link="snake">
+        <img class="tilepic" src="media/tile-snake.jpg" alt="Snake robot wrapped around pipes on the experimental pipe network testbed">
+        <div class="tile-b">
+          <p class="tile-w">Carnegie Mellon · 2025–present</p>
+          <p class="tile-t">Snake robot that climbs pipe networks for inspection</p>
+          <p class="d">A contact-aware controller cut traversal time by up to 49%, and the robot measures each pipe with its own sensors.</p>
+          <div class="tags"><span class="tag">Control</span><span class="tag">State estimation</span><span class="tag">Hardware testing</span></div>
+        </div>
+      </a>
+      <a class="tile" href="#projects/caterpillar" data-tab-link="projects" data-sub-link="caterpillar">
+        <img class="tilepic" src="media/tile-caterpillar.jpg" alt="Caterpillar-inspired soft robot mid-gait with a body segment arched off the table">
+        <div class="tile-b">
+          <p class="tile-w">Bucknell University · 2022–2024</p>
+          <p class="tile-t">3D-printed caterpillar robot that lifts its feet and steers</p>
+          <p class="d">Pre-bent elastomer segments and a fishbone steering segment, published at IEEE RoboSoft 2024.</p>
+          <div class="tags"><span class="tag">Mechanism design</span><span class="tag">3D printing</span><span class="tag">Modeling</span></div>
+        </div>
+      </a>
+      <a class="tile" href="#projects/centipede" data-tab-link="projects" data-sub-link="centipede">
+        <img class="tilepic" src="media/tile-centipede.jpg" alt="Centipede-inspired robot with servo-driven modules and legs on a bench">
+        <div class="tile-b">
+          <p class="tile-w">Bucknell University · 2023–2025</p>
+          <p class="tile-t">16-module centipede robot that walks with one servo per module</p>
+          <p class="d">A coupled linkage turns each body bend into leg lift, so 16 servos drive 32 degrees of freedom.</p>
+          <div class="tags"><span class="tag">Mechanism design</span><span class="tag">Prototyping</span><span class="tag">Gait control</span></div>
+        </div>
+      </a>
+      <a class="tile" href="#projects/aerial" data-tab-link="projects" data-sub-link="aerial">
+        <img class="tilepic" src="media/aerial-schematic.jpg" alt="Schematic of the flapping-wing robot: stroke angle and passive pitch, and the aerodynamic force components through one stroke">
+        <div class="tile-b">
+          <p class="tile-w">MIT (remote) · summer 2024</p>
+          <p class="tile-t">Flapping-wing model that sizes a soft actuator</p>
+          <p class="d">A MATLAB model predicts how a passively pitching wing moves and what its actuator must supply, matching the physical robot to about 90%.</p>
+          <div class="tags"><span class="tag">Dynamic modeling</span><span class="tag">MATLAB</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ==================== PROJECTS ==================== -->
+<section class="panel" id="panel-projects">
+  <div class="subnav">
+    <div class="subnav-in" id="subnav">
+      <a href="#projects/snake" data-sub="snake">Snake robot in pipes</a>
+      <a href="#projects/caterpillar" data-sub="caterpillar">Caterpillar robot</a>
+      <a href="#projects/centipede" data-sub="centipede">Centipede robot</a>
+      <a href="#projects/aerial" data-sub="aerial">Flapping-wing model</a>
+    </div>
+  </div>
+
+  <!-- ---------- snake ---------- -->
+  <div class="subpanel is-active" id="sub-snake">
+    <div class="section project-intro">
+      <header class="project-header">
+        <p class="kicker">Project 01</p>
+        <h2 class="head">A snake robot that grips, climbs, and measures industrial pipe networks</h2>
+        <p class="metalead">Biorobotics Lab, Robotics Institute, Carnegie Mellon University · advised by Prof. Howie Choset · 2025–present</p>
+      </header>
+      <video class="clip" muted loop playsinline preload="metadata" poster="media/snake-hero-poster.jpg"><source src="media/snake-hero.mp4" type="video/mp4"></video>
+      <p class="caption">The robot adapting to a diameter change, crossing a T-junction, passing an obstacle, and crossing a 135° Y-junction.</p>
+
+      <div class="summary">
+        <p>Inspecting the pipe networks in chemical plants, power stations, and water systems is difficult and unsafe for people, and a snake robot that climbs the outside of the pipes could take over that work. Today, however, the robot runs its gaits open-loop and depends on an operator who can see it. The goal of this project is to let the robot grip and navigate on its own, using only its built-in joint torque, encoder, and IMU sensing. To reach this goal, I designed a contact-aware controller that tightens or loosens the robot's wrap from the deviation in joint torque. I also generalized a junction-crossing gait to any branch angle and built an estimator that recovers the pipe's axis, tilt, and diameter from the robot's own body shape. On the lab's pipe testbed, the controller cut traversal time by up to 49% compared with open-loop gaits, and in simulation it lowered actuator torque by 14–74% across three pipe scenarios. With the generalized gait, the robot crossed a 135° Y-junction, and the estimator measured pipe tilt with a mean error of about 2.5° and diameter within 4%. Next, I am developing junction detectors so that the robot can find branches without an operator.</p>
+        <dl class="facts">
+          <dt>My role</dt><dd>First author. I developed the controller, the gait generalization, and the estimation pipeline, and ran the hardware experiments.</dd>
+          <dt>Results</dt><dd>Up to 49% faster traversal on hardware; 14–74% lower actuator torque in simulation; 135° junction crossed; tilt error about 2.5°; diameter error under 4%</dd>
+          <dt>Skills</dt><dd><div class="tags"><span class="tag">Feedback control</span><span class="tag">State estimation</span><span class="tag">Torque, IMU sensing</span><span class="tag">ROS</span><span class="tag">PyBullet</span><span class="tag">Hardware testing</span></div></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="section pad">
+      <div class="problem">
+        <div>
+          <h2 class="head">Open-loop gaits force the robot to over-grip and rely on a line of sight</h2>
+          <p>Snake robots suit pipe networks because their many joints let them wrap around tight, irregular structures. Our lab had already developed gaits for the outside of a pipe: a rolling helix for straight runs, a windowed variant that reaches across a T-junction, and a spiraling gait that passes obstructions.</p>
+          <p>These gaits, however, run open-loop. Without contact feedback, the robot must grip conservatively to avoid slipping, which loads its actuators heavily and limits its speed. The junction gait also needs to know when a junction is near and how the robot is oriented to it, and an operator currently supplies both by eye. That approach fails as soon as the pipe leaves the operator's line of sight.</p>
+        </div>
+        <div><img data-full="media/snake-helix.jpg" class="fig zoom" src="media/snake-helix.jpg" alt="Snake robot wrapped helically around a pipe" loading="lazy"><p class="caption">The robot climbs by wrapping the pipe in a rolling helix. <span class="zoomhint">Click to enlarge.</span></p></div>
+      </div>
+    </div>
+
+    <div class="section pad pad-b contributions">
+      <div class="rule-h">What I built</div>
+
+      <article class="cblock center-media">
+        <div class="copy">
+          <h3>A contact-aware grip controller cut traversal time by up to 49%</h3>
+          <p>Standard shape-based compliance cannot tell a contact load from the steady load that holds the robot on the pipe, so it relaxes the grip under gravity alone and the robot falls. My deviation-driven controller (DSBC) solves this problem by comparing measured joint torque with a reference and treating only the deviation as contact. The controller then tightens or loosens the wrap in response.</p>
+          <p>Because the robot no longer has to over-grip, hardware traversal across straight pipes, obstacles, and junctions was up to 49% faster than open-loop control, and simulation showed 14–74% lower actuator torque across diameter changes, obstacles, and junctions. The same controller also adapts to changes in pipe diameter without any new operator command.</p>
+        </div>
+        <div class="cmedia"><img class="fig zoom" data-full="media/dsbc-full.jpg" src="media/dsbc-diagram.jpg" alt="Block diagram of the deviation-driven shape-based compliance controller" loading="lazy"><p class="caption">DSBC controller block diagram. <span class="zoomhint">Click to enlarge.</span></p></div>
+      </article>
+
+      <article class="cblock">
+        <div class="copy">
+          <h3>One gait formulation now crosses junctions at any branch angle</h3>
+          <p>The original windowed rolling helix worked only for perpendicular branches, because it used a fixed phase offset between the head and tail. I expressed that offset as a function of the branch angle, so a single formulation now covers any junction geometry. I validated the generalized gait on hardware at a 135° Y-junction.</p>
+        </div>
+        <div class="cmedia"><img class="fig zoom" data-full="media/snake-yjunction-snapshots.jpg" src="media/snake-yjunction-snapshots.jpg" alt="Snapshot sequence of the robot traversing a 135-degree Y-junction, with a simulation view" loading="lazy"><p class="caption">Crossing a 135° Y-junction: (a)–(e) hardware over 36 seconds; (f) the same maneuver in PyBullet. <span class="zoomhint">Click to enlarge.</span></p></div>
+      </article>
+
+      <article class="cblock">
+        <div class="copy">
+          <h3>The robot measures pipe tilt within 2.5° and diameter within 4% from its own joints</h3>
+          <p>A robot that navigates on its own must also know what it is climbing. I built a real-time estimator, based on the Virtual Chassis method, that recovers the pipe axis, the robot's orientation to it, and the pipe radius from joint encoders and IMUs alone. The standard SVD-based estimator fails at the wrap angles this gait uses, so I replaced it with a Levenberg–Marquardt centerline fit. A complementary filter on the gyroscope and accelerometer then estimates pipe tilt with a mean error of about 2.5°.</p>
+          <p>The radius model needed a correction as well. The robot wraps the pipe as a polygon rather than a circle, so measuring at the joints over-reads the diameter. Measuring where the links touch the pipe instead reduced the error from +21% to under 4%.</p>
+        </div>
+        <div class="cmedia"><video class="clip" muted loop playsinline controls preload="metadata" poster="media/snake-tilt-poster.jpg"><source src="media/snake-tilt.mp4" type="video/mp4"></video><p class="caption">Live estimates of pipe tilt and diameter as the pipe is tilted by hand.</p></div>
+      </article>
+
+      <article class="cblock">
+        <div class="copy">
+          <h3>Gait-based odometry turns those estimates into a map of the pipe</h3>
+          <p>Each rolling-helix cycle moves the robot a known distance along the pipe, so counting cycles gives the distance traveled without any external sensor. Combining that distance with the estimated axis and radius at each point reconstructs the pipe the robot has passed through, including changes in tilt and diameter between sections.</p>
+        </div>
+        <div class="cmedia"><video class="clip" muted loop playsinline controls preload="metadata" poster="media/snake-rolling-poster.jpg"><source src="media/snake-rolling.mp4" type="video/mp4"></video><p class="caption">Live reconstruction of the pipe profile from tilt and diameter estimates.</p></div>
+      </article>
+
+      <article class="cblock">
+        <div class="copy">
+          <h3>Torque- and shape-based detectors will let the robot find junctions itself <span class="status">In development</span></h3>
+          <p>To cross a junction without an operator, the robot must first detect it. I am developing a model that estimates contact force from joint torque and splits it into two parts: a radial force that shows how tightly the robot grips, and an axial force along the pipe that signals a junction. Locating where that force acts along the body tells the gait which modules have reached the branch. I test the model by applying known axial loads while a live display compares the estimated and applied forces. In parallel, a shape-based detector looks for changes in each link's distance to the pipe axis.</p>
+        </div>
+        <div class="cmedia"><video class="clip" muted loop playsinline controls preload="metadata" poster="media/snake-contact-poster.jpg"><source src="media/snake-contact.mp4" type="video/mp4"></video><p class="caption">Known axial loads applied with a force gauge, compared with the robot's estimated contact force in real time.</p></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ---------- caterpillar ---------- -->
+  <div class="subpanel" id="sub-caterpillar">
+    <div class="section project-intro">
+      <header class="project-header">
+        <p class="kicker">Project 02</p>
+        <h2 class="head">A 3D-printed caterpillar robot that lifts its feet and steers</h2>
+        <p class="metalead">Soft Robotics Lab, Bucknell University · advised by Prof. William Scott · 2022–2024</p>
+      </header>
+      <video class="clip" muted loop playsinline preload="metadata" poster="media/caterpillar-locomotion-poster.jpg"><source src="media/caterpillar-locomotion.mp4" type="video/mp4"></video>
+      <p class="caption">Forward crawling with two, three, and four segments, then steering.</p>
+
+      <div class="summary">
+        <p>Soft crawling robots can reach places that people and rigid robots cannot, which makes them useful for tasks such as environmental monitoring and search and rescue. Most tendon-driven caterpillar robots, however, drag their feet, which wastes energy to friction and makes steering impractical. The goal of this project was to build a caterpillar robot that lifts its feet and can steer. I designed a modular robot of 3D-printed elastomer segments joined to rigid hubs at 45°, which turns each segment into a pre-bent arch that can bend both ways, and added a fishbone steering segment with a second pair of tendons. Using a constant-curvature model, I designed traveling-wave gaits for two-, three-, and four-segment robots. These gaits were evaluated in 72 video-tracked trials covering two amplitudes and four phase offsets for each body length. On hardware, the gaits lifted the feet clear of the ground and matched the model during the non-slip phase, and forward travel per cycle tended to grow with segment count and amplitude. Turning rate rose linearly with steering angle, by about 4.2 × 10⁻⁴ rad per cycle per degree, until it leveled off at about 0.067 rad per cycle. This work was published at IEEE RoboSoft 2024; onboard power and electronics would remove the tether in a next version.</p>
+        <dl class="facts">
+          <dt>My role</dt><dd>First author. I designed the hardware, gaits, and steering segment, and built and tested the prototypes.</dd>
+          <dt>Results</dt><dd>72 video-tracked gait trials; feet lift clear of the ground; linear steering response up to 0.067 rad/cycle; published at IEEE RoboSoft 2024</dd>
+          <dt>Skills</dt><dd><div class="tags"><span class="tag">Mechanism design</span><span class="tag">FDM printing (TPE)</span><span class="tag">Kinematic modeling</span><span class="tag">Arduino motor control</span><span class="tag">MATLAB</span></div></dd>
+        </dl>
+      </div>
+      <p class="caption" style="margin-top:14px">Paper: H. Shi and W. L. Scott, IEEE RoboSoft 2024 · <a href="shi2024robosoft.pdf">PDF</a> · <a href="https://doi.org/10.1109/ROBOSOFT60065.2024.10522026" target="_blank" rel="noopener">DOI</a></p>
+    </div>
+
+    <div class="section pad pad-b contributions">
+      <div class="rule-h">What I built</div>
+
+      <article class="cblock center-media">
+        <div class="copy">
+          <h3>A 45° hub angle turns each segment into an arch that can lift a foot</h3>
+          <p>The robot alternates flexible bending segments with rigid hubs, so it can be built with any number of segments. Each segment is printed in FilaFlex thermoplastic elastomer and acts as a spring: a motor in the next hub winds a tendon through guide tubes along the segment, bending it against its own elasticity.</p>
+          <p>The key design choice is the angle at which segments meet the hubs. Earlier designs join them flat, which leaves each segment at one end of its range. Joining them at 45° pre-bends each segment into an arch whose neutral stance sits mid-range, so neighboring segments can bend both ways and lift a foot clear of the ground.</p>
+        </div>
+        <div class="cmedia"><img data-full="media/caterpillar-hardware.jpg" class="fig zoom" src="media/caterpillar-hardware.jpg" alt="CAD render of the caterpillar robot labelling motor, hub, flexible segment, tube, string and pulley" loading="lazy"><p class="caption">CAD model: flexible tendon-driven segments alternating with rigid motor hubs. <span class="zoomhint">Click to enlarge.</span></p></div>
+      </article>
+
+      <article class="cblock wide">
+        <div class="copy">
+          <h3>A simple arc model produced gaits that matched the hardware</h3>
+          <p>We modeled each flexible segment as a circular arc, so the robot's shape reduces to a few bending angles and a gait becomes a periodic path through those angles. Gaits designed this way lifted the feet instead of sliding them, and the measured motion matched the simulation during the non-slip phase. Across 72 video-tracked trials, forward travel per cycle tended to grow with segment count and amplitude, and the three-segment robot at high amplitude traveled farthest per cycle.</p>
+        </div>
+        <div class="media-row">
+          <div class="cmedia"><img data-full="media/caterpillar-model.jpg" class="fig zoom" src="media/caterpillar-model.jpg" alt="Geometry of the caterpillar model showing hub poses, segment length, bending angle and connection angle" loading="lazy"><p class="caption">Model geometry: hub poses follow from the segment bending angles. <span class="zoomhint">Click to enlarge.</span></p></div>
+          <div class="cmedia"><img data-full="media/caterpillar-snapshots.jpg" class="fig zoom" src="media/caterpillar-snapshots.jpg" alt="Simulated and experimental snapshots of the three-segment robot through one stance interval" loading="lazy"><p class="caption">Simulated (left) and measured (right) snapshots through one stance interval. <span class="zoomhint">Click to enlarge.</span></p></div>
+        </div>
+      </article>
+
+      <article class="cblock center-media">
+        <div class="copy">
+          <h3>A fishbone steering segment turns the robot predictably</h3>
+          <p>Steering required a second degree of freedom. I designed a fishbone segment, a central backbone with ribs that route a second pair of tendons, and sized the backbone so that its bending stiffness matches the standard segment. Winding the two tendons in opposite directions bends the segment left or right.</p>
+          <p>With the steering segment in the middle of a three-segment robot, turning rate rose linearly with steering pulley angle and leveled off at about 0.067 rad per cycle; beyond 270° the robot risked tipping. Placing the segment at the front or rear gave lower turning rates and less stability.</p>
+        </div>
+        <div class="cmedia"><img data-full="media/caterpillar-steering.jpg" class="fig zoom" src="media/caterpillar-steering.jpg" alt="Overhead view of the robot with the steering segment bent, showing the turning angle" loading="lazy"><p class="caption">Overhead view: the steering angle Ψ is measured between the first and last hubs. <span class="zoomhint">Click to enlarge.</span></p></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ---------- centipede ---------- -->
+  <div class="subpanel" id="sub-centipede">
+    <div class="section project-intro">
+      <header class="project-header">
+        <p class="kicker">Project 03</p>
+        <h2 class="head">A 16-module centipede robot that walks with one servo per module</h2>
+        <p class="metalead">Soft Robotics Lab, Bucknell University · advised by Prof. William Scott · 2023–2025</p>
+      </header>
+      <video class="clip" muted loop playsinline preload="metadata" poster="media/centipede-crawl-poster.jpg"><source src="media/centipede-crawl.mp4" type="video/mp4"></video>
+      <p class="caption">The centipede robot crawling on a bench with a traveling-wave gait.</p>
+
+      <div class="summary">
+        <p>Many-legged crawling robots could move over uneven, cluttered ground and work safely around people, but copying a centipede usually requires separate motors for body bending and for leg lifting. As a result, cost and control effort grow with every module added. The goal of this project was to produce both motions from a single actuator per module. I designed a module in which one servo bends the body sideways while flexible links tie the legs to the body, so each bend lifts the legs on one side and lowers them on the other. With this module, I built a 16-module robot and drove it through a traveling wave from an offboard controller. On the bench, the robot crawled with 16 servos driving 32 degrees of freedom, half the actuators that separate body and leg motors would need. The next step is to measure speed and efficiency across body lengths and terrains.</p>
+        <dl class="facts">
+          <dt>My role</dt><dd>I designed the module mechanism, built the 16-module robot, and programmed its gait controller.</dd>
+          <dt>Results</dt><dd>16 modules, 32 degrees of freedom, 16 servos; crawling gait with half the actuators of separate body and leg motors</dd>
+          <dt>Skills</dt><dd><div class="tags"><span class="tag">Linkage design</span><span class="tag">CAD</span><span class="tag">3D printing</span><span class="tag">Servo control</span><span class="tag">Prototyping</span></div></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="section pad pad-b contributions">
+      <div class="rule-h">What I built</div>
+      <article class="cblock text-only">
+        <div class="copy">
+          <h3>A coupled linkage turns each body bend into leg lift</h3>
+          <p>A centipede combines a wave along its body with the lifting of successive leg pairs. To reproduce that coupling, I designed a module in which one servo bends the body sideways and flexible links connect the legs to the body. As the body bends, the links lift the legs on one side and lower them on the other. Each module therefore has two degrees of freedom but only one actuator, because the coupled motion comes from the mechanism rather than from a second motor.</p>
+        </div>
+      </article>
+      <article class="cblock text-only">
+        <div class="copy">
+          <h3>A traveling-wave controller drives a body of any length</h3>
+          <p>An offboard controller sends each of the 16 servos the same wave, shifted in time from module to module, which produces the crawling gait in the video above. Because the robot is built module by module, the same controller runs at different body lengths without redesign.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ---------- aerial ---------- -->
+  <div class="subpanel" id="sub-aerial">
+    <div class="section project-intro">
+      <header class="project-header">
+        <p class="kicker">Project 04</p>
+        <h2 class="head">A flapping-wing model that predicts the force a soft actuator must deliver</h2>
+        <p class="metalead">Soft and Micro Robotics Lab, MIT (remote) · advised by Prof. Yufeng (Kevin) Chen · summer 2024</p>
+      </header>
+      <img data-full="media/aerial-schematic.jpg" class="fig zoom" src="media/aerial-schematic.jpg" alt="Schematic of the flapping-wing robot: stroke angle, and the wing chord with aerodynamic force components through one stroke" loading="lazy">
+      <p class="caption">The wing sweeps through a stroke angle while pitching passively; the aerodynamic force on the wing varies through the stroke.</p>
+
+      <div class="summary">
+        <p>Insect-scale flying robots could reach confined spaces that larger drones cannot, but at that scale each wing cannot carry its own set of motors. In this lab's sub-gram robot, a soft dielectric elastomer actuator drives the wing stroke, while the wing's pitch is left passive and set by air loads on a flexible hinge. That passive pitch, and therefore the lift, must be predicted rather than commanded. The goal of this summer project was to predict the coupled wing motion and the forces it produces. I built a MATLAB model that couples the active stroke with the passive pitch and steps through each stroke in time. The model gives the position of any point on the wing at each time step, the aerodynamic forces over a stroke, and from those forces, the actuation the soft actuator must supply to produce the required lift. Compared with the physical robot, the simulation agreed to about 90%. The next step is to use the model to estimate actuator requirements for new wing designs.</p>
+        <dl class="facts">
+          <dt>My role</dt><dd>I built the wing motion and force model and its animation.</dd>
+          <dt>Results</dt><dd>Simulation matched the physical robot to about 90%; required actuation estimated from predicted forces</dd>
+          <dt>Skills</dt><dd><div class="tags"><span class="tag">Dynamic modeling</span><span class="tag">Numerical simulation</span><span class="tag">MATLAB</span></div></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="section pad pad-b contributions">
+      <div class="rule-h">What I built</div>
+      <article class="cblock">
+        <div class="copy">
+          <h3>A coupled stroke-pitch model predicts where the wing is at every instant</h3>
+          <p>The wing's pitch depends on the same air loads that the wing produces, so stroke and pitch cannot be computed separately. My MATLAB model solves them together and predicts the wing's position through the stroke, which gives the state of any point on the wing at each time step.</p>
+        </div>
+        <div class="cmedia"><video class="clip zoom" data-full="media/aerial-wing.mp4" style="max-width:620px" muted loop playsinline preload="metadata" poster="media/aerial-wing-poster.jpg"><source src="media/aerial-wing.mp4" type="video/mp4"></video><p class="caption">Simulated wing through one stroke, with the leading edge marked in red. <span class="zoomhint">Click to enlarge.</span></p></div>
+      </article>
+      <article class="cblock text-only">
+        <div class="copy">
+          <h3>Predicted forces set the lift the actuator must provide</h3>
+          <p>From the predicted motion, the model computes the aerodynamic forces over a stroke. From those forces, it estimates the actuation that the soft actuator must supply for the wing to produce the required lift. Compared with the physical robot, the simulation agreed to about 90%.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RESUME ==================== -->
+<section class="panel" id="panel-resume">
+  <div class="section pad pad-b">
+    <div class="resume">
+      <div class="resume-top">
+        <div>
+          <h2>Hanlin (Harry) Shi</h2>
+          <p>Mechanical Engineer · Pittsburgh, PA · harryshi@andrew.cmu.edu</p>
+        </div>
+        <a class="btn solid" href="Resume_Hanlin_Shi.pdf">Download one-page PDF</a>
+      </div>
+
+      <div class="rsec">
+        <h3>Education</h3>
+        <div class="ritem">
+          <p class="rhead"><span><b>Carnegie Mellon University</b>, M.S. in Mechanical Engineering · GPA 4.0/4.0</span><span class="when">Expected May 2027</span></p>
+          <p class="rsub">Coursework: Robot Dynamics and Analysis, Modern Control Theory, Optimal Control and Reinforcement Learning, Advanced Control System Integration, Applied FEA</p>
+        </div>
+        <div class="ritem">
+          <p class="rhead"><span><b>Bucknell University</b>, B.S. in Mechanical Engineering, Minor in Mathematics · GPA 3.94/4.0, Summa Cum Laude</span><span class="when">May 2025</span></p>
+        </div>
+      </div>
+
+      <div class="rsec">
+        <h3>Skills</h3>
+        <div class="skillrow"><b>Design and fabrication</b><span>SolidWorks (CSWA), Fusion 360, mechanism design, FDM 3D printing (PLA, TPE), laser cutting, machine shop</span></div>
+        <div class="skillrow"><b>Analysis and simulation</b><span>ANSYS Mechanical, COMSOL, PyBullet, MATLAB/Simulink, kinematic and dynamic modeling</span></div>
+        <div class="skillrow"><b>Robotics and electronics</b><span>ROS, HEBI series-elastic actuators, torque/encoder/IMU sensing, Arduino, DC motor and servo control</span></div>
+        <div class="skillrow"><b>Programming and testing</b><span>Python, MATLAB, Git, Linux, hardware experiment design, test-data analysis</span></div>
+        <div class="skillrow"><b>Certifications</b><span>FE Exam, Mechanical, NCEES (2025); Certified SolidWorks Associate (2022)</span></div>
+      </div>
+
+      <div class="rsec">
+        <h3>Engineering Experience</h3>
+        <div class="ritem">
+          <p class="rhead"><span><b>Graduate Researcher</b>, Biorobotics Lab, Carnegie Mellon University</span><span class="when">Aug 2025 – Present</span></p>
+          <ul class="rlist">
+            <li>Developed a torque-feedback compliance controller for a pipe-climbing snake robot, cutting traversal time by up to 49%</li>
+            <li>Generalized a junction-crossing gait to any branch angle and validated it on hardware at a 135° Y-junction</li>
+            <li>Built a real-time estimator of pipe tilt (2.5° mean error) and diameter (&lt;4% error) from encoders and IMUs</li>
+                      </ul>
+        </div>
+        <div class="ritem">
+          <p class="rhead"><span><b>Undergraduate Researcher</b>, Soft Robotics Lab, Bucknell University</span><span class="when">May 2022 – May 2025</span></p>
+          <ul class="rlist">
+            <li>Designed and 3D-printed a modular tendon-driven caterpillar robot whose 45° arched segments lift its feet off the ground</li>
+            <li>Designed a stiffness-matched fishbone steering segment that turns linearly up to 0.067 rad/cycle</li>
+            <li>Built a 16-module centipede robot in which one servo per module drives both body bending and leg lift</li>
+            <li>Programmed encoder-feedback motor control (MATLAB, Arduino) and tracked gaits with computer vision</li>
+          </ul>
+        </div>
+        <div class="ritem">
+          <p class="rhead"><span><b>Undergraduate Researcher</b>, Soft and Micro Robotics Lab, MIT (remote)</span><span class="when">May 2024 – Aug 2024</span></p>
+          <ul class="rlist">
+            <li>Built a MATLAB model of a sub-gram flapping wing that matched the physical robot to about 90%</li>
+          </ul>
+        </div>
+        <div class="ritem">
+          <p class="rhead"><span><b>Engineering Intern</b>, Shenzhen Institute of Advanced Technology, CAS</span><span class="when">Sep 2021 – Dec 2021</span></p>
+          <ul class="rlist">
+            <li>Modeled parts in CAD for an automatic coating machine, then assembled, tested, and revised it</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rsec">
+        <h3>Publications</h3>
+        <ul class="rlist">
+          <li><b>H. Shi</b>, J. Kallarackal, K. Karumanchi, S. Pellegrini, A. Orekhov, A. Vu, B. Vundurthy, and H. Choset, "A unified compliant locomotion framework for snake robot navigation in complex external pipe networks," <i>IEEE Transactions on Automation Science and Engineering</i>, revision under review, 2026.</li>
+          <li><b>H. Shi</b> and W. L. Scott, "Crawling gait design for a caterpillar-inspired robot with tendon-driven flexible bending segments," <i>IEEE International Conference on Soft Robotics (RoboSoft)</i>, 2024. <span class="links-row"><a href="shi2024robosoft.pdf">PDF</a><a href="https://doi.org/10.1109/ROBOSOFT60065.2024.10522026" target="_blank" rel="noopener">DOI</a></span></li>
+        </ul>
+      </div>
+
+      <div class="rsec">
+        <h3>Teaching and Leadership</h3>
+        <div class="ritem">
+          <p class="rhead"><span><b>Course Assistant</b> (24-351 Dynamics) and <b>Research Mentor</b> (Biorobotics Lab), Carnegie Mellon University</span><span class="when">Aug 2026 – Present</span></p>
+        </div>
+        <div class="ritem">
+          <p class="rhead"><span><b>Advanced Tutor and New Staff Supervisor</b>, Bucknell University</span><span class="when">Aug 2023 – May 2025</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="lightbox" role="dialog" aria-label="Enlarged figure"><button class="lb-close" type="button">Close</button><img alt=""><video controls muted loop playsinline></video></div>
+
+<footer>
+  <div class="section">
+    <div>Hanlin (Harry) Shi · Pittsburgh, PA<br><a href="mailto:harryshi@andrew.cmu.edu">harryshi@andrew.cmu.edu</a></div>
+    <div>Last updated November 2026<br>Website built with the help of Claude</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = [].slice.call(document.querySelectorAll('#tabs a'));
+  var subs = [].slice.call(document.querySelectorAll('#subnav a'));
+  var names = tabs.map(function(t){ return t.getAttribute('data-tab'); });
+  var subNames = subs.map(function(s){ return s.getAttribute('data-sub'); });
+  var labels = {home:'', projects:' — Projects', resume:' — Resume'};
+
+  function render(tab, sub){
+    if(tab === 'research') tab = 'projects';
+    if(tab === 'cv') tab = 'resume';
+    if(names.indexOf(tab) === -1) tab = 'home';
+    if(subNames.indexOf(sub) === -1) sub = 'snake';
+    tabs.forEach(function(t){
+      if(t.getAttribute('data-tab') === tab) t.setAttribute('aria-current','page');
+      else t.removeAttribute('aria-current');
+    });
+    names.forEach(function(n){
+      document.getElementById('panel-' + n).classList.toggle('is-active', n === tab);
+    });
+    subs.forEach(function(s){
+      if(s.getAttribute('data-sub') === sub) s.setAttribute('aria-current','true');
+      else s.removeAttribute('aria-current');
+    });
+    subNames.forEach(function(n){
+      document.getElementById('sub-' + n).classList.toggle('is-active', n === sub);
+    });
+    document.title = 'Hanlin (Harry) Shi' + (labels[tab] || '');
+  }
+
+  function go(tab, sub){
+    var hash = '#' + tab + (tab === 'projects' ? '/' + (sub || 'snake') : '');
+    try { if(location.hash !== hash) history.pushState(null, '', hash); } catch(e) {}
+    render(tab, sub || 'snake');
+    window.scrollTo(0, 0);
+  }
+
+  function fromHash(){
+    var parts = location.hash.replace('#','').split('/');
+    render(parts[0] || 'home', parts[1] || 'snake');
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(e){ e.preventDefault(); go(t.getAttribute('data-tab')); });
+  });
+  subs.forEach(function(s){
+    s.addEventListener('click', function(e){ e.preventDefault(); go('projects', s.getAttribute('data-sub')); });
+  });
+  [].forEach.call(document.querySelectorAll('[data-tab-link]'), function(l){
+    l.addEventListener('click', function(e){
+      e.preventDefault();
+      go(l.getAttribute('data-tab-link'), l.getAttribute('data-sub-link'));
+    });
+  });
+  document.querySelector('.brand').addEventListener('click', function(e){ e.preventDefault(); go('home'); });
+
+  // click a figure or clip to see it full size
+  var lb = document.getElementById('lightbox'),
+      lbImg = lb.querySelector('img'), lbVid = lb.querySelector('video');
+  function closeLb(){ lb.classList.remove('on'); lbVid.pause(); lbVid.removeAttribute('src'); lbImg.removeAttribute('src'); }
+  document.addEventListener('click', function(e){
+    var f = e.target.closest && e.target.closest('.zoom[data-full]');
+    if(f){
+      var src = f.getAttribute('data-full');
+      if(/\.mp4($|\?)/.test(src)){
+        lbImg.style.display='none'; lbVid.style.display='';
+        lbVid.src = src; lb.classList.add('on'); var p = lbVid.play(); if(p && p.catch) p.catch(function(){});
+      } else {
+        lbVid.style.display='none'; lbImg.style.display='';
+        lbImg.src = src; lb.classList.add('on');
+      }
+      return;
+    }
+    if(lb.classList.contains('on') && !e.target.closest('#lightbox video')) closeLb();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+
+  // play a clip when it scrolls into view, pause it when it leaves
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var v = e.target;
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+        else if (!v.paused) { v.pause(); }
+      });
+    }, {threshold: 0.35});
+    [].forEach.call(document.querySelectorAll('video.clip'), function(v){ vo.observe(v); });
+  }
+
+  window.addEventListener('popstate', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>
