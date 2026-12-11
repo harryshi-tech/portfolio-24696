@@ -74,11 +74,18 @@ h2.head{font-weight:700; font-size:clamp(24px,2.8vw,32px); letter-spacing:-.01em
 .stats > div{background:#fff; padding:22px}
 .stat{font-size:28px; font-weight:700; letter-spacing:-.02em; color:var(--accent); line-height:1.1}
 .stats p{font-size:14.5px; color:var(--muted); margin:8px 0 0; line-height:1.45}
-.skills{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:22px}
-.skill{border:1px solid var(--rule); border-radius:10px; padding:20px 20px 18px; background:#fff}
-.skill h3{font-size:16px; margin:0 0 10px}
-.skill ul{list-style:none; margin:0; padding:0; font-size:15px; color:var(--muted)}
-.skill li{padding:3px 0}
+.skills{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+.skill{border:1px solid var(--rule); border-top:3px solid var(--accent); border-radius:10px; padding:20px 20px 22px; background:#fff}
+.skill-h{display:flex; align-items:center; gap:12px; margin-bottom:16px; min-height:44px}
+.skill-i{flex:none; width:40px; height:40px; border-radius:10px; background:var(--accent-soft);
+  display:flex; align-items:center; justify-content:center}
+.skill-i svg{width:22px; height:22px; fill:none; stroke:var(--accent); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.skill h3{font-size:16px; line-height:1.3; margin:0}
+.chips{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:7px}
+.chips li{font-size:13.5px; line-height:1.3; color:var(--ink); background:var(--band2); border:1px solid var(--rule);
+  border-radius:999px; padding:5px 11px}
+.certs{font-size:15px; color:var(--muted); margin:18px 0 0; max-width:none}
+.certs b{color:var(--ink)}
 
 /* ---------- about ---------- */
 .about{display:grid; grid-template-columns:230px minmax(0,1fr); column-gap:56px}
@@ -94,10 +101,27 @@ h2.head{font-weight:700; font-size:clamp(24px,2.8vw,32px); letter-spacing:-.01em
 .tile-b{padding:22px 24px 24px; display:flex; flex-direction:column; flex:1}
 .tile-w{font-size:13.5px; color:var(--accent); margin:0 0 8px; font-weight:600}
 .tile-t{font-size:20px; font-weight:700; margin:0 0 10px; line-height:1.3}
-.tile-b p.d{font-size:16px; color:var(--muted); margin:0 0 14px}
+.tile-b p.d{font-size:15.5px; color:var(--muted); margin:0 0 16px; max-width:none}
 .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto}
+.tile .more{display:block; margin-top:14px}
 .tag{display:inline-block; font-size:12.5px; font-weight:600; color:var(--accent);
   background:var(--accent-soft); border-radius:999px; padding:3px 10px}
+
+.features{display:flex; flex-direction:column; gap:0}
+.feature{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:40px; align-items:start;
+  padding:34px 0; border-top:1px solid var(--rule)}
+.feature:first-child{border-top:0; padding-top:6px}
+.feature-pic{position:sticky; top:84px}
+.feature-pic img{width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:10px; border:1px solid var(--rule);
+  transition:transform .18s, box-shadow .18s}
+.feature-pic:hover img{transform:translateY(-3px); box-shadow:0 6px 22px rgba(27,58,107,.12)}
+.feature-t{font-size:22px; margin:0 0 12px}
+.feature-t a{text-decoration:none}
+.feature-t a:hover{color:var(--accent)}
+.feature-b p{max-width:none}
+.feature-b .tags{margin:4px 0 14px}
+.more{font-size:15px; font-weight:600; color:var(--accent); text-decoration:none}
+.more:hover{text-decoration:underline}
 
 /* ---------- media ---------- */
 .fig{width:100%; display:block; border-radius:8px}
@@ -175,7 +199,7 @@ h2.head{font-weight:700; font-size:clamp(24px,2.8vw,32px); letter-spacing:-.01em
 .rsub{color:var(--muted); font-size:15px; margin:0 0 6px; max-width:none}
 .rlist{margin:0; padding-left:1.1em; font-size:15.5px}
 .rlist li{margin-bottom:4px}
-.skillrow{display:grid; grid-template-columns:190px 1fr; gap:14px; font-size:15.5px; padding:4px 0}
+.skillrow{display:grid; grid-template-columns:210px 1fr; gap:14px; font-size:15.5px; padding:4px 0}
 .skillrow b{font-weight:700}
 .links-row{font-size:14px; margin-left:6px}
 .links-row a{color:var(--accent); font-weight:600; margin-right:10px}
@@ -196,6 +220,8 @@ footer a{color:var(--ink)}
   .about{grid-template-columns:1fr}
   .problem,.summary{grid-template-columns:1fr; gap:26px}
   .grid{grid-template-columns:1fr}
+  .feature{grid-template-columns:1fr; gap:18px}
+  .feature-pic{position:static}
 }
 @media (max-width:760px){
   .cblock{grid-template-columns:1fr; gap:20px; padding-left:36px}
@@ -253,22 +279,6 @@ footer a{color:var(--ink)}
   </div>
 
   <div class="section pad">
-    <div class="stats">
-      <div><div class="stat">49%</div><p>faster pipe traversal from my contact-aware snake robot controller</p></div>
-      <div><div class="stat">&lt;4%</div><p>pipe-diameter error, measured from the robot's own joint sensors</p></div>
-      <div><div class="stat">135°</div><p>Y-junction crossed on hardware with my generalized junction gait</p></div>
-      <div><div class="stat">2</div><p>first-author papers: IEEE RoboSoft 2024 and IEEE T-ASE (in revision)</p></div>
-    </div>
-
-    <div class="skills">
-      <div class="skill"><h3>Mechanical design</h3><ul><li>SolidWorks (CSWA), Fusion 360</li><li>Mechanism and linkage design</li><li>FDM 3D printing, elastomer parts</li><li>Laser cutting, machine shop</li></ul></div>
-      <div class="skill"><h3>Analysis and simulation</h3><ul><li>ANSYS Mechanical, COMSOL</li><li>Kinematic and dynamic modeling</li><li>PyBullet, MATLAB/Simulink</li><li>FE Exam, Mechanical (NCEES)</li></ul></div>
-      <div class="skill"><h3>Robot integration</h3><ul><li>Series-elastic actuators (HEBI)</li><li>Torque, encoder, and IMU sensing</li><li>DC motor and servo control, Arduino</li><li>ROS</li></ul></div>
-      <div class="skill"><h3>Testing and software</h3><ul><li>Hardware experiment design</li><li>Test-data analysis in Python, MATLAB</li><li>Vision-based motion tracking</li><li>Git, Linux</li></ul></div>
-    </div>
-  </div>
-
-  <div class="section pad">
     <div class="about">
       <h2 class="head">About me</h2>
       <div>
@@ -279,6 +289,17 @@ footer a{color:var(--ink)}
     </div>
   </div>
 
+  <div class="section pad">
+    <h2 class="head" style="margin-bottom:22px">Skills</h2>
+    <div class="skills">
+      <div class="skill"><div class="skill-h"><span class="skill-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><h3>Design and fabrication</h3></div><ul class="chips"><li>SolidWorks (CSWA)</li><li>Fusion 360</li><li>Mechanism and linkage design</li><li>FDM 3D printing (PLA, TPE)</li><li>Laser cutting</li><li>Machining</li></ul></div>
+      <div class="skill"><div class="skill-h"><span class="skill-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M4 16l4.5-5 4 3.5L20 6"/><path d="M15.5 6H20v4.5"/></svg></span><h3>Analysis and simulation</h3></div><ul class="chips"><li>ANSYS Mechanical</li><li>COMSOL</li><li>Kinematics and dynamics</li><li>PyBullet</li><li>MATLAB/Simulink</li></ul></div>
+      <div class="skill"><div class="skill-h"><span class="skill-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><h3>Robot integration</h3></div><ul class="chips"><li>Series-elastic actuators (HEBI)</li><li>Torque, encoder, IMU sensing</li><li>Motor and servo control</li><li>Arduino</li><li>ROS</li></ul></div>
+      <div class="skill"><div class="skill-h"><span class="skill-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6L5 19a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 19l-5.5-10V3"/><path d="M7.5 15h9"/></svg></span><h3>Testing and analysis</h3></div><ul class="chips"><li>Hardware experiment design</li><li>Python and MATLAB analysis</li><li>Vision-based motion tracking</li><li>Git</li><li>Linux</li></ul></div>
+    </div>
+    <p class="certs"><b>Certifications</b>&nbsp; Fundamentals of Engineering (FE) Exam, Mechanical, NCEES (2025) · Certified SolidWorks Associate (2022)</p>
+  </div>
+
   <div class="section pad pad-b">
     <h2 class="head" style="margin-bottom:24px">Featured projects</h2>
     <div class="grid">
@@ -287,8 +308,9 @@ footer a{color:var(--ink)}
         <div class="tile-b">
           <p class="tile-w">Carnegie Mellon · 2025–present</p>
           <p class="tile-t">Snake robot that climbs pipe networks for inspection</p>
-          <p class="d">A contact-aware controller cut traversal time by up to 49%, and the robot measures each pipe with its own sensors.</p>
+          <p class="d">Inspecting the pipe networks in chemical plants, power stations, and water systems is difficult and unsafe for people, and a snake robot that climbs the outside of the pipes could take over that work. Today, however, the robot runs its gaits open-loop and depends on an operator who can see it. The goal of this project is to let the robot grip and navigate on its own, using only its built-in joint torque, encoder, and IMU sensing. To reach this goal, I designed a contact-aware controller that tightens or loosens the robot's wrap from the deviation in joint torque. I also generalized a junction-crossing gait to any branch angle and built an estimator that recovers the pipe's axis, tilt, and diameter from the robot's own body shape. On the lab's pipe testbed, the controller cut traversal time by up to 49% compared with open-loop gaits, and in simulation it lowered actuator torque by 14–74% across three pipe scenarios. With the generalized gait, the robot crossed a 135° Y-junction, and the estimator measured pipe tilt with a mean error of about 2.5° and diameter within 4%. Next, I am developing junction detectors so that the robot can find branches without an operator.</p>
           <div class="tags"><span class="tag">Control</span><span class="tag">State estimation</span><span class="tag">Hardware testing</span></div>
+          <span class="more">See the full project →</span>
         </div>
       </a>
       <a class="tile" href="#projects/caterpillar" data-tab-link="projects" data-sub-link="caterpillar">
@@ -296,8 +318,9 @@ footer a{color:var(--ink)}
         <div class="tile-b">
           <p class="tile-w">Bucknell University · 2022–2024</p>
           <p class="tile-t">3D-printed caterpillar robot that lifts its feet and steers</p>
-          <p class="d">Pre-bent elastomer segments and a fishbone steering segment, published at IEEE RoboSoft 2024.</p>
+          <p class="d">Soft crawling robots can reach places that people and rigid robots cannot, which makes them useful for tasks such as environmental monitoring and search and rescue. Most tendon-driven caterpillar robots, however, drag their feet, which wastes energy to friction and makes steering impractical. The goal of this project was to build a caterpillar robot that lifts its feet and can steer. I designed a modular robot of 3D-printed elastomer segments joined to rigid hubs at 45°, which turns each segment into a pre-bent arch that can bend both ways, and added a fishbone steering segment with a second pair of tendons. Using a constant-curvature model, I designed traveling-wave gaits for two-, three-, and four-segment robots. These gaits were evaluated in 72 video-tracked trials covering two amplitudes and four phase offsets for each body length. On hardware, the gaits lifted the feet clear of the ground and matched the model during the non-slip phase, and forward travel per cycle tended to grow with segment count and amplitude. Turning rate rose linearly with steering angle, by about 4.2 × 10⁻⁴ rad per cycle per degree, until it leveled off at about 0.067 rad per cycle. This work was published at IEEE RoboSoft 2024; onboard power and electronics would remove the tether in a next version.</p>
           <div class="tags"><span class="tag">Mechanism design</span><span class="tag">3D printing</span><span class="tag">Modeling</span></div>
+          <span class="more">See the full project →</span>
         </div>
       </a>
       <a class="tile" href="#projects/centipede" data-tab-link="projects" data-sub-link="centipede">
@@ -305,8 +328,9 @@ footer a{color:var(--ink)}
         <div class="tile-b">
           <p class="tile-w">Bucknell University · 2023–2025</p>
           <p class="tile-t">16-module centipede robot that walks with one servo per module</p>
-          <p class="d">A coupled linkage turns each body bend into leg lift, so 16 servos drive 32 degrees of freedom.</p>
+          <p class="d">Many-legged crawling robots could move over uneven, cluttered ground and work safely around people, but copying a centipede usually requires separate motors for body bending and for leg lifting. As a result, cost and control effort grow with every module added. The goal of this project was to produce both motions from a single actuator per module. I designed a module in which one servo bends the body sideways while flexible links tie the legs to the body, so each bend lifts the legs on one side and lowers them on the other. With this module, I built a 16-module robot and drove it through a traveling wave from an offboard controller. On the bench, the robot crawled with 16 servos driving 32 degrees of freedom, half the actuators that separate body and leg motors would need. The next step is to measure speed and efficiency across body lengths and terrains.</p>
           <div class="tags"><span class="tag">Mechanism design</span><span class="tag">Prototyping</span><span class="tag">Gait control</span></div>
+          <span class="more">See the full project →</span>
         </div>
       </a>
       <a class="tile" href="#projects/aerial" data-tab-link="projects" data-sub-link="aerial">
@@ -314,8 +338,9 @@ footer a{color:var(--ink)}
         <div class="tile-b">
           <p class="tile-w">MIT (remote) · summer 2024</p>
           <p class="tile-t">Flapping-wing model that sizes a soft actuator</p>
-          <p class="d">A MATLAB model predicts how a passively pitching wing moves and what its actuator must supply, matching the physical robot to about 90%.</p>
+          <p class="d">Insect-scale flying robots could reach confined spaces that larger drones cannot, but at that scale each wing cannot carry its own set of motors. In this lab's sub-gram robot, a soft dielectric elastomer actuator drives the wing stroke, while the wing's pitch is left passive and set by air loads on a flexible hinge. That passive pitch, and therefore the lift, must be predicted rather than commanded. The goal of this summer project was to predict the coupled wing motion and the forces it produces. I built a MATLAB model that couples the active stroke with the passive pitch and steps through each stroke in time. The model gives the position of any point on the wing at each time step, the aerodynamic forces over a stroke, and from those forces, the actuation the soft actuator must supply to produce the required lift. Compared with the physical robot, the simulation agreed to about 90%. The next step is to use the model to estimate actuator requirements for new wing designs.</p>
           <div class="tags"><span class="tag">Dynamic modeling</span><span class="tag">MATLAB</span></div>
+          <span class="more">See the full project →</span>
         </div>
       </a>
     </div>
@@ -562,52 +587,59 @@ footer a{color:var(--ink)}
       <div class="rsec">
         <h3>Education</h3>
         <div class="ritem">
-          <p class="rhead"><span><b>Carnegie Mellon University</b>, M.S. in Mechanical Engineering · GPA 4.0/4.0</span><span class="when">Expected May 2027</span></p>
-          <p class="rsub">Coursework: Robot Dynamics and Analysis, Modern Control Theory, Optimal Control and Reinforcement Learning, Advanced Control System Integration, Applied FEA</p>
+          <p class="rhead"><span><b>Carnegie Mellon University</b>, Pittsburgh, PA</span><span class="when">Expected May 2027</span></p>
+          <p class="rsub">M.S. in Mechanical Engineering · GPA 4.0/4.0</p>
         </div>
         <div class="ritem">
-          <p class="rhead"><span><b>Bucknell University</b>, B.S. in Mechanical Engineering, Minor in Mathematics · GPA 3.94/4.0, Summa Cum Laude</span><span class="when">May 2025</span></p>
+          <p class="rhead"><span><b>Bucknell University</b>, Lewisburg, PA</span><span class="when">May 2025</span></p>
+          <p class="rsub">B.S. in Mechanical Engineering, Minor in Mathematics · GPA 3.94/4.0<br>Summa Cum Laude · Tau Beta Pi Engineering Honor Society</p>
         </div>
       </div>
 
       <div class="rsec">
-        <h3>Skills</h3>
-        <div class="skillrow"><b>Design and fabrication</b><span>SolidWorks (CSWA), Fusion 360, mechanism design, FDM 3D printing (PLA, TPE), laser cutting, machine shop</span></div>
-        <div class="skillrow"><b>Analysis and simulation</b><span>ANSYS Mechanical, COMSOL, PyBullet, MATLAB/Simulink, kinematic and dynamic modeling</span></div>
-        <div class="skillrow"><b>Robotics and electronics</b><span>ROS, HEBI series-elastic actuators, torque/encoder/IMU sensing, Arduino, DC motor and servo control</span></div>
-        <div class="skillrow"><b>Programming and testing</b><span>Python, MATLAB, Git, Linux, hardware experiment design, test-data analysis</span></div>
+        <h3>Technical Skills</h3>
+        <div class="skillrow"><b>Design and Fabrication</b><span>SolidWorks (CSWA), Fusion 360, mechanism design, 3D printing, laser cutting, machining</span></div>
+        <div class="skillrow"><b>Analysis and Simulation</b><span>ANSYS Mechanical, COMSOL, kinematics and dynamics, PyBullet, MATLAB/Simulink</span></div>
+        <div class="skillrow"><b>Robot Integration</b><span>Series-elastic actuators, torque/encoder/IMU sensing, servo control, Arduino, ROS</span></div>
+        <div class="skillrow"><b>Testing and Analysis</b><span>Experiment design, Python and MATLAB analysis, vision-based tracking, Git, Linux</span></div>
         <div class="skillrow"><b>Certifications</b><span>FE Exam, Mechanical, NCEES (2025); Certified SolidWorks Associate (2022)</span></div>
       </div>
 
       <div class="rsec">
         <h3>Engineering Experience</h3>
         <div class="ritem">
-          <p class="rhead"><span><b>Graduate Researcher</b>, Biorobotics Lab, Carnegie Mellon University</span><span class="when">Aug 2025 – Present</span></p>
+          <p class="rhead"><span><b>Graduate Researcher, Snake Robot Pipe Inspection</b> — <i>Biorobotics Lab, Carnegie Mellon University</i></span><span class="when">Aug 2025 – Present</span></p>
           <ul class="rlist">
-            <li>Developed a torque-feedback compliance controller for a pipe-climbing snake robot, cutting traversal time by up to 49%</li>
+            <li>Developed a torque-feedback compliance controller for a 16-module snake robot, cutting hardware traversal time by up to 49% versus open-loop gaits and actuator torque by 14–74% in simulation</li>
             <li>Generalized a junction-crossing gait to any branch angle and validated it on hardware at a 135° Y-junction</li>
             <li>Built a real-time estimator of pipe tilt (2.5° mean error) and diameter (&lt;4% error) from encoders and IMUs</li>
-                      </ul>
-        </div>
-        <div class="ritem">
-          <p class="rhead"><span><b>Undergraduate Researcher</b>, Soft Robotics Lab, Bucknell University</span><span class="when">May 2022 – May 2025</span></p>
-          <ul class="rlist">
-            <li>Designed and 3D-printed a modular tendon-driven caterpillar robot whose 45° arched segments lift its feet off the ground</li>
-            <li>Designed a stiffness-matched fishbone steering segment that turns linearly up to 0.067 rad/cycle</li>
-            <li>Built a 16-module centipede robot in which one servo per module drives both body bending and leg lift</li>
-            <li>Programmed encoder-feedback motor control (MATLAB, Arduino) and tracked gaits with computer vision</li>
           </ul>
         </div>
         <div class="ritem">
-          <p class="rhead"><span><b>Undergraduate Researcher</b>, Soft and Micro Robotics Lab, MIT (remote)</span><span class="when">May 2024 – Aug 2024</span></p>
+          <p class="rhead"><span><b>Undergraduate Researcher, Centipede-Inspired Robot</b> — <i>Bucknell University</i></span><span class="when">Aug 2023 – May 2025</span></p>
           <ul class="rlist">
-            <li>Built a MATLAB model of a sub-gram flapping wing that matched the physical robot to about 90%</li>
+            <li>Designed a module in which one servo drives both body bending and leg lift through a coupled linkage</li>
+            <li>Built a 16-module robot whose 16 servos drive 32 degrees of freedom, and programmed its traveling-wave gait</li>
           </ul>
         </div>
         <div class="ritem">
-          <p class="rhead"><span><b>Engineering Intern</b>, Shenzhen Institute of Advanced Technology, CAS</span><span class="when">Sep 2021 – Dec 2021</span></p>
+          <p class="rhead"><span><b>Undergraduate Researcher, Flapping-Wing Robot Model</b> — <i>MIT (Remote)</i></span><span class="when">May 2024 – Aug 2024</span></p>
           <ul class="rlist">
-            <li>Modeled parts in CAD for an automatic coating machine, then assembled, tested, and revised it</li>
+            <li>Built a MATLAB wing motion and force model that matched the physical robot to about 90%</li>
+          </ul>
+        </div>
+        <div class="ritem">
+          <p class="rhead"><span><b>Undergraduate Researcher, Caterpillar-Inspired Soft Robot</b> — <i>Bucknell University</i></span><span class="when">May 2022 – May 2024</span></p>
+          <ul class="rlist">
+            <li>Designed and 3D-printed a modular tendon-driven robot whose 45° arched segments lift its feet off the ground</li>
+            <li>Designed a stiffness-matched fishbone steering segment that turns linearly up to 0.067 rad per cycle</li>
+            <li>Programmed gaits in MATLAB and Arduino and evaluated them in 72 video-tracked trials</li>
+          </ul>
+        </div>
+        <div class="ritem">
+          <p class="rhead"><span><b>Engineering Intern</b> — <i>Shenzhen Institute of Advanced Technology, Chinese Academy of Sciences</i></span><span class="when">Sep 2021 – Dec 2021</span></p>
+          <ul class="rlist">
+            <li>Developed CAD models of an automatic coating machine, then assembled, tested and revised it after fabrication</li>
           </ul>
         </div>
       </div>
@@ -615,19 +647,17 @@ footer a{color:var(--ink)}
       <div class="rsec">
         <h3>Publications</h3>
         <ul class="rlist">
-          <li><b>H. Shi</b>, J. Kallarackal, K. Karumanchi, S. Pellegrini, A. Orekhov, A. Vu, B. Vundurthy, and H. Choset, "A unified compliant locomotion framework for snake robot navigation in complex external pipe networks," <i>IEEE Transactions on Automation Science and Engineering</i>, revision under review, 2026.</li>
-          <li><b>H. Shi</b> and W. L. Scott, "Crawling gait design for a caterpillar-inspired robot with tendon-driven flexible bending segments," <i>IEEE International Conference on Soft Robotics (RoboSoft)</i>, 2024. <span class="links-row"><a href="shi2024robosoft.pdf">PDF</a><a href="https://doi.org/10.1109/ROBOSOFT60065.2024.10522026" target="_blank" rel="noopener">DOI</a></span></li>
+          <li><b>H. Shi</b> <i>et al.</i>, "A unified compliant locomotion framework for snake robot navigation in complex external pipe networks," <i>IEEE Trans. Automation Science and Engineering</i>, in revision, 2026.</li>
+          <li><b>H. Shi</b> and W. L. Scott, "Crawling gait design for a caterpillar-inspired robot with tendon-driven flexible bending segments," in <i>IEEE RoboSoft</i>, 2024. <span class="links-row"><a href="shi2024robosoft.pdf">PDF</a><a href="https://doi.org/10.1109/ROBOSOFT60065.2024.10522026" target="_blank" rel="noopener">DOI</a></span></li>
         </ul>
       </div>
 
       <div class="rsec">
         <h3>Teaching and Leadership</h3>
-        <div class="ritem">
-          <p class="rhead"><span><b>Course Assistant</b> (24-351 Dynamics) and <b>Research Mentor</b> (Biorobotics Lab), Carnegie Mellon University</span><span class="when">Aug 2026 – Present</span></p>
-        </div>
-        <div class="ritem">
-          <p class="rhead"><span><b>Advanced Tutor and New Staff Supervisor</b>, Bucknell University</span><span class="when">Aug 2023 – May 2025</span></p>
-        </div>
+        <p class="rhead"><span><b>Course Assistant, 24-351 Dynamics</b>, <i>Carnegie Mellon University</i></span><span class="when">Aug 2026 – Present</span></p>
+        <p class="rhead"><span><b>Advanced Tutor and New Staff Supervisor</b>, <i>Bucknell University</i></span><span class="when">Aug 2023 – May 2025</span></p>
+        <p class="rhead"><span><b>Member, Alumni Relations Committee, Engineering Student Board</b>, <i>Bucknell University</i></span><span class="when">Aug 2023 – May 2025</span></p>
+        <p class="rhead" style="margin-bottom:16px"><span><b>Teaching Assistant, ENGR 100</b> (3D printing, laser cutting, Arduino labs), <i>Bucknell University</i></span><span class="when">Aug 2022 – Dec 2022</span></p>
       </div>
     </div>
   </div>
@@ -639,7 +669,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="section">
     <div>Hanlin (Harry) Shi · Pittsburgh, PA<br><a href="mailto:harryshi@andrew.cmu.edu">harryshi@andrew.cmu.edu</a></div>
-    <div>Last updated November 2026<br>Website built with the help of Claude</div>
+    <div>Last updated December 2026<br>Website built with the help of Claude</div>
   </div>
 </footer>
 
